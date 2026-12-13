@@ -17,7 +17,7 @@
 
 - **[A backend in Rust](docs/GUIDE.md#the-backend):** methods the panel calls, events for the panel, Decky's log format and settings files, through the `drl-plugin` library.
 - **[The panel from Decky's template](docs/GUIDE.md#the-panel):** TypeScript with `@decky/ui` and `@decky/api`, as in any plugin.
-- **[One build command](docs/GUIDE.md#building):** tests, both processors (`x86_64`, `aarch64`) without a C compiler, and a ZIP packed as Decky's store packs plugins.
+- **[One build command](docs/GUIDE.md#building):** tests, both processors (`x86_64`, `aarch64`) without a C compiler, and a ZIP that both loaders install.
 - **[Runs on both loaders](docs/GUIDE.md#how-it-works):** DeckyReloaded starts the program itself; Decky Loader runs it through `main.py`.
 - **[Tests without a device](docs/GUIDE.md#testing):** `cargo test` calls the backend's methods as the panel would.
 
@@ -30,7 +30,7 @@
 | **Plugin loader** | [DeckyReloaded](https://github.com/DeckyReloaded/decky-reloaded) or [Decky Loader](https://decky.xyz) |
 | **To build** | [rustup](https://rustup.rs), Node.js 22 and Python 3, in bash. Tested on Windows 11 (Git Bash) |
 
-Not checked yet: the plugin built from this template on Decky Loader on a device (its library and `main.py` pass DeckyReloaded's contract test against unmodified Decky Loader), on an `aarch64` device, in Decky's store build and in the GitHub Actions workflow.
+Not checked yet: the plugin built from this template on Decky Loader on a device (its library and `main.py` pass DeckyReloaded's contract test against unmodified Decky Loader), on an `aarch64` device, and the GitHub Actions workflow.
 
 ## Installation
 

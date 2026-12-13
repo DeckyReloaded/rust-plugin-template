@@ -13,8 +13,6 @@ package.json             the panel's packages; its name is the ZIP's folder
 src/index.tsx            the panel
 backend/Cargo.toml       the backend, a binary called `backend`, with drl-plugin
 backend/src/main.rs      its methods and steps
-backend/entrypoint.sh    builds both processors into backend/out (the store's Docker build and scripts/build.sh)
-backend/Dockerfile       the image Decky's store builds with
 main.py                  drl-plugin's shim: only Decky Loader runs it
 scripts/build.sh         test, build and pack
 ```
@@ -59,8 +57,8 @@ bash scripts/build.sh
 ```
 
 1. `cargo test`;
-2. `backend/entrypoint.sh` builds `x86_64` and `aarch64` (static musl, linked by `rust-lld`, so no C compiler; rustup
-   adds the targets from `backend/rust-toolchain.toml`) into `backend/out`;
+2. cargo builds `x86_64` and `aarch64` (static musl, linked by `rust-lld`, so no C compiler; rustup adds the targets
+   from `backend/rust-toolchain.toml`);
 3. `main.py` is compared with the shim of the `drl-plugin` in `Cargo.lock` and replaced when it differs;
 4. the panel is built with pnpm (`npx pnpm@10` when pnpm is missing);
 5. `out/<name>/` gets `plugin.json`, `package.json`, `main.py`, `dist/`, `bin/backend-x86_64`, `bin/backend-aarch64`,
@@ -96,7 +94,7 @@ the count stays when the same ZIP is installed again.
 The same library and `main.py` pass DeckyReloaded's contract test, which runs a backend in Rust on unmodified Decky
 Loader and on DeckyReloaded and compares the answers.
 
-Not tested: a plugin from this template on Decky Loader on a device, on an `aarch64` device, Decky's store build (`backend/Dockerfile`), and
+Not tested: a plugin from this template on Decky Loader on a device, on an `aarch64` device, and
 the GitHub Actions workflow.
 
 ## How it works
@@ -114,7 +112,6 @@ the events for the panel and the stop and uninstall steps between them. How Deck
 | test the backend | `cargo test --manifest-path backend/Cargo.toml` |
 | build and pack | `bash scripts/build.sh` |
 | watch the panel while editing | `pnpm run watch` |
-| Decky's store build | `backend/Dockerfile` with `backend/entrypoint.sh` |
 | CI | `.github/workflows/build.yml`, started by hand in the Actions tab; it uploads the ZIP |
 
 ## Credits
