@@ -1,0 +1,15 @@
+{
+  "name": "Example Plugin",
+  "author": "John Doe",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["template"],
+    "description": "Decky example plugin with a backend in Rust.",
+    "image": "https://opengraph.githubassets.com/1/SteamDeckHomebrew/PluginLoader"
+  },
+  "decky_reloaded": {
+    "backend": { "x86_64": "bin/backend-x86_64", "aarch64": "bin/backend-aarch64" },
+    "protocol": 1
+  }
+}

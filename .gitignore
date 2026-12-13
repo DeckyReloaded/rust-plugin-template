@@ -1,0 +1,17 @@
+# Dependencies and builds
+node_modules
+.pnpm-store
+dist/
+out/
+backend/out/
+backend/target/
+
+# Editors and systems
+.idea
+*.iml
+.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
