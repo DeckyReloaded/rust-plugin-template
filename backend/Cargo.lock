@@ -18,8 +18,9 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 [[package]]
 name = "drl-plugin"
 version = "0.1.0"
-source = "git+https://github.com/DeckyReloaded/decky-reloaded#359b82dc9095f8456795b0c5d2522fe8bbf7cdb2"
+source = "git+https://github.com/DeckyReloaded/decky-reloaded#f169319eebd2b23adde85de5f827d83f4175aa93"
 dependencies = [
+ "libc",
  "serde",
  "serde_json",
  "tokio",
