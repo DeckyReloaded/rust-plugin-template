@@ -33,14 +33,12 @@ scripts/build.sh         test, build and pack
 The uninstall step also runs when the plugin is updated or goes back to an earlier version, on both loaders. Settings,
 data and logs stay then, so do not delete them in `.on_uninstall`.
 
-Only DeckyReloaded sends events (a game starts or ends, sleep, wake-up) and offers `drl_plugin::restart()`; on Decky
-Loader `.on_event` is never called.
+`drl_plugin::restart()` starts the backend again at once, on both loaders.
 
 ### The panel
 
 `src/index.tsx` is Decky's plugin template with the template's calls: `callable("add")` and `callable("count")` call
-the backend's methods with a list of arguments (`api_version` 1), `addEventListener("game_start", …)` hears what the
-backend emits.
+the backend's methods with a list of arguments (`api_version` 1).
 
 ### Testing
 
@@ -88,7 +86,7 @@ stay. When `drl-plugin` gets a new version, `cargo update -p drl-plugin` and a b
 ## What was tested
 
 Built from scratch with `scripts/build.sh` on Windows 11 (Git Bash) and installed from the ZIP on DeckyReloaded on a
-Legion Go 2 (SteamOS 3.9.8): the panel opens, both buttons answer from the backend, `game_start` reaches the panel, and
+Legion Go 2 (SteamOS 3.9.8): the panel opens, both buttons answer from the backend, and
 the count stays when the same ZIP is installed again.
 
 The same library and `main.py` pass DeckyReloaded's contract test, which runs a backend in Rust on unmodified Decky

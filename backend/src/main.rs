@@ -4,7 +4,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use drl_plugin::{Event, Plugin, Settings, emit, info, json};
+use drl_plugin::{Plugin, Settings, info, json};
 
 fn plugin() -> Plugin {
     let settings = Rc::new(RefCell::new(Settings::open("settings")));
@@ -29,12 +29,6 @@ fn plugin() -> Plugin {
             }
         })
         .on_main(|| async { info!("started") })
-        // only DeckyReloaded sends these; on Decky Loader they never come
-        .on_event(|event| async move {
-            if let Event::GameStart(app) = event {
-                emit("game_start", vec![json!(app)]);
-            }
-        })
         .on_unload(|| async { info!("stopping") })
 }
 

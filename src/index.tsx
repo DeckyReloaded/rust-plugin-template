@@ -1,5 +1,5 @@
 import { ButtonItem, PanelSection, PanelSectionRow } from "@decky/ui";
-import { addEventListener, removeEventListener, callable, definePlugin, toaster } from "@decky/api";
+import { callable, definePlugin } from "@decky/api";
 import { useState } from "react";
 import { FaRust } from "react-icons/fa";
 
@@ -27,19 +27,9 @@ function Content() {
   );
 }
 
-export default definePlugin(() => {
-  // the backend emits this when a game starts (DeckyReloaded only)
-  const listener = addEventListener<[app: number]>("game_start", (app) => {
-    toaster.toast({ title: "Example Plugin", body: `Game ${app} started` });
-  });
-
-  return {
-    name: "Example Plugin",
-    titleView: <div>Example Plugin</div>,
-    content: <Content />,
-    icon: <FaRust />,
-    onDismount() {
-      removeEventListener("game_start", listener);
-    },
-  };
-});
+export default definePlugin(() => ({
+  name: "Example Plugin",
+  titleView: <div>Example Plugin</div>,
+  content: <Content />,
+  icon: <FaRust />,
+}));
