@@ -1,8 +1,9 @@
 name: Build
 
-# shortcut: started by hand while drl-plugin's repository is private (CI cannot fetch it); add push and pull_request
-# when it is public
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
