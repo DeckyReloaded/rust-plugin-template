@@ -68,7 +68,6 @@ On Windows run it in Git Bash with `PYTHON=python`.
 
 | What you see | What to do |
 |---|---|
-| `failed to authenticate when downloading repository` | `drl-plugin` comes from DeckyReloaded's repository on GitHub: sign in with git. `backend/.cargo/config.toml` lets cargo use git's own login. |
 | `main.py updated from drl-plugin: commit it` | The library's `main.py` changed with its version; commit the new file. |
 | `linker 'rust-lld' not found` | Install Rust with rustup: it brings `rust-lld`. |
 | DeckyReloaded refuses the ZIP: no program for this device's processor | Both programs must be in `bin/` and in `decky_reloaded.backend`. |

@@ -59,7 +59,6 @@ Not checked yet: the plugin built from this template on Decky Loader on a device
 
 | What you see | What to do |
 |---|---|
-| `failed to authenticate when downloading repository` | Sign in to GitHub with git (`git ls-remote https://github.com/DeckyReloaded/decky-reloaded` must work) while `drl-plugin` comes from git. |
 | `main.py updated from drl-plugin: commit it` | The library's `main.py` changed with its version; commit the new file. |
 | DeckyReloaded refuses the ZIP: no program for this device's processor | Build with `scripts/build.sh`, which builds both; do not remove a `backend` entry from `plugin.json`. |
 

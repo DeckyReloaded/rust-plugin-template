@@ -5,8 +5,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
-# shortcut: from git while drl-plugin is not on crates.io; then `drl-plugin = "0.1.0-pre.1"`
-drl-plugin = { git = "https://github.com/DeckyReloaded/decky-reloaded" }
+drl-plugin = "0.1.0-pre.1"
 
 [profile.release]
 lto = "thin"
