@@ -117,3 +117,8 @@ the events for the panel and the stop and uninstall steps between them. How Deck
   license this template keeps.
 - [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) - the plugin format and the loader both build on.
 - [DeckyReloaded](https://github.com/DeckyReloaded/decky-reloaded) - the `drl-plugin` library and `main.py`.
+- [David Beall's Decky Loader fork](https://github.com/beallio/decky-loader) - `main.py` is partly adapted from its
+  [native plugin shim](https://github.com/beallio/decky-loader/blob/507f43a/backend-rust/decky-plugin/shim/main.py)
+  (0BSD, Copyright (C) 2026 David Beall).
+- [Ally DSP](https://github.com/bassobr/decky-ally-dsp) by bassobr - the first published workaround for
+  [decky-loader#975](https://github.com/SteamDeckHomebrew/decky-loader/issues/975), which `main.py` follows.
