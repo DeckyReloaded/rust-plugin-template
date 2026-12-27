@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tests and builds the plugin, then packs it as a plugin ZIP: out/<name>/ and out/<name>.zip, to install from
-# Decky's developer settings. Needs rustup (cargo), Node.js and Python 3 (PYTHON, python3 by default); no C compiler.
+# the loader's settings (README.md). Needs rustup (cargo), Node.js and Python 3 (PYTHON, python3 by default); no C compiler.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 name=$(node -p "require('./package.json').name")

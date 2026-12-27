@@ -30,7 +30,7 @@
 | **Plugin loader** | [DeckyReloaded](https://github.com/DeckyReloaded/decky-reloaded) or [Decky Loader](https://decky.xyz) |
 | **To build** | [rustup](https://rustup.rs), Node.js 22 and Python 3, in bash. Tested on Windows 11 (Git Bash) |
 
-Not checked yet: the plugin built from this template on Decky Loader on a device (its library and `main.py` pass DeckyReloaded's contract test against unmodified Decky Loader), on an `aarch64` device, and the GitHub Actions workflow.
+Not checked yet: the plugin built from this template on Decky Loader on a device (its library and `main.py` pass DeckyReloaded's contract test against unmodified Decky Loader) and on an `aarch64` device.
 
 ## Installation
 
@@ -42,7 +42,9 @@ Not checked yet: the plugin built from this template on Decky Loader on a device
    bash scripts/build.sh
    ```
 
-4. On the device, in **Decky → Settings → General**, turn on **Developer mode**, open **Developer**, choose **Install Plugin from ZIP** and select `out/<name>.zip`.
+4. On the device, open the loader's settings and choose the ZIP `out/<name>.zip`:
+   - **DeckyReloaded:** **Settings → Sources → Install plugin from ZIP file → Browse**;
+   - **Decky Loader:** turn on **Developer mode** in **Settings → General**, then **Developer → Install Plugin from ZIP File → Browse**.
 
 ### Updating and uninstalling
 

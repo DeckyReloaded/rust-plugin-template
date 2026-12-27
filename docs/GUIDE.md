@@ -33,7 +33,7 @@ scripts/build.sh         test, build and pack
 The uninstall step also runs when the plugin is updated or goes back to an earlier version, on both loaders. Settings,
 data and logs stay then, so do not delete them in `.on_uninstall`.
 
-`drl_plugin::restart()` starts the backend again at once, on both loaders.
+`drl_plugin::restart()` starts the backend again at once, on both loaders; `.on_unload` does not run.
 
 ### The panel
 
@@ -91,8 +91,7 @@ the count stays when the same ZIP is installed again.
 The same library and `main.py` pass DeckyReloaded's contract test, which runs a backend in Rust on unmodified Decky
 Loader and on DeckyReloaded and compares the answers.
 
-Not tested: a plugin from this template on Decky Loader on a device, on an `aarch64` device, and
-the GitHub Actions workflow.
+Not tested: a plugin from this template on Decky Loader on a device, and on an `aarch64` device.
 
 ## How it works
 
@@ -109,7 +108,7 @@ the events for the panel and the stop and uninstall steps between them. How Deck
 | test the backend | `cargo test --manifest-path backend/Cargo.toml` |
 | build and pack | `bash scripts/build.sh` |
 | watch the panel while editing | `pnpm run watch` |
-| CI | `.github/workflows/build.yml`, started by hand in the Actions tab; it uploads the ZIP |
+| CI | `.github/workflows/build.yml`, on every push to `main` and every pull request, or by hand in the Actions tab; it uploads the ZIP |
 
 ## Credits
 
