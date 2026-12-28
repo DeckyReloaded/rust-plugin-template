@@ -5,7 +5,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
-drl-plugin = "0.1.0-pre.1"
+drl-plugin = "0.1.0-pre.2"
 
 [profile.release]
 lto = "thin"
